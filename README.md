@@ -5,6 +5,12 @@ episodes, guests, and recurring ideas.
 
 **Live application:** https://lstehlik2809.github.io/directionally-correct-topic-map/
 
+## Using the explorer
+
+Listeners can start with a topic, guest or episode, compare coverage and follow the evidence back to a source. The date range and guest define the episode population for all four views. Each topic and unordered topic pair contributes at most once per episode. The map initially draws repeated pairs where available. Include one-off links to see all pairs. Selecting a topic includes all its direct links within the visible set. The minimum occurrence filter applies only to the map. A cluster focuses the network and filters the two topic charts. Episode tags in the catalog use an inclusive OR.
+
+Time windows partition the inclusive date range into at most ten contiguous groups of UTC calendar days. Window shares divide distinct episodes with the topic by all included episodes in the same window. A dash means no denominator. Topic syntheses and recommendations always cover the full archive.
+
 ## What the application shows
 
 - a topic network, frequency view, timeline, and searchable episode catalog
@@ -107,14 +113,13 @@ rather than ground truth.
 
 ### 7. Build, check, and publish the explorer
 
-The interface is written in React and TypeScript. `react-force-graph-2d` renders the network, Graphology
-provides the graph representation and Louvain implementation, and Vite compiles the application into
-static HTML, CSS, and JavaScript.
+The interface uses React and SVG with a D3 force simulation. Graphology and Louvain run upstream
+when preparing the archive. The browser reads the four JSON files under `site/data/`.
 
-Before packaging, the update command runs corpus tests, linting, TypeScript checks, application unit
-tests, a production build, and a dependency audit. It then builds a deployment-only `site/` directory,
-validates all public JSON, checks the package for credential-like strings, and publishes it through
-GitHub Actions and GitHub Pages.
+For data refreshes, keep the current interface and replace the four files in `site/data/` together.
+The original corpus pipeline builds its own interface, so copying its entire output would replace
+this version. Check the corpus and public JSON, then verify the archive, time windows, topic counts
+and pair weights before publishing the static site through GitHub Actions and GitHub Pages.
 
 ## Main tools and their roles
 
@@ -125,7 +130,7 @@ GitHub Actions and GitHub Pages.
 | Idea extraction, topic vocabulary, cluster labels, and topic synthesis | OpenAI API with GPT-5.6 Sol |
 | Semantic similarity | OpenAI `text-embedding-3-large` |
 | Network construction and clustering | Graphology and weighted Louvain community detection |
-| Interface | React, TypeScript, `react-force-graph-2d`, and Vite |
+| Interface | React, D3 force simulation, SVG and esbuild |
 | Development and iteration | OpenAI Codex |
 | Hosting | GitHub Actions and GitHub Pages |
 
